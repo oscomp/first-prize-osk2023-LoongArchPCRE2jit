@@ -27,104 +27,23 @@
 
 static sljit_s32 load_immediate(struct sljit_compiler* compiler, sljit_s32 dst_r, sljit_sw imm, sljit_s32 tmp_r)
 {
-    sljit_sw high;
+	if (imm <= SIMM_MAX	&& imm >= SIMM_MIN)
+		return push_inst(compiler, ADDI_D | RD(dst_r) | RJ(TMP_ZERO) | IMM_SI12(imm));
 
-    SLJIT_ASSERT(dst_r != tmp_r);
+	if (imm <= 0x7fffffffl && imm >= -0x80000000l) {
+		push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)(((imm & 0xffffffff) >> 12) << 5));
+		return push_inst(compiler, ORI | RD(dst_r) | RJ(dst_r) | IMM_SI12(imm));
+	} else if (imm <= 0x7ffffffffffffl && imm >= -0x8000000000000l) {
+		push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)(((imm & 0xffffffff) >> 12) << 5));
+		push_inst(compiler, ORI | RD(dst_r) | RJ(dst_r) | IMM_SI12(imm));
+		return push_inst(compiler, LU32I_D | RD(dst_r) | (sljit_ins)(((imm >> 32) & 0xfffff) << 5));
+	}
 
-    if (imm <= SIMM_MAX && imm >= SIMM_MIN)
-        return push_inst(compiler, ADDI_D | RD(dst_r) | RJ(TMP_ZERO) | IMM_SI12(imm));
+	push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)(((imm & 0xffffffff) >> 12) << 5));
+	push_inst(compiler, ORI | RD(dst_r) | RJ(dst_r) | IMM_SI12(imm));
+	push_inst(compiler, LU32I_D | RD(dst_r) | (sljit_ins)(((imm >> 32) & 0xfffff) << 5));
 
-    if (imm <= 0x7fffffffl && imm >= S32_MIN) {
-        if (imm > S32_MAX) {
-            SLJIT_ASSERT((imm & 0x800) != 0);
-            FAIL_IF(push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)LU12I_IMM(0x80000000u >> 12)));
-            return push_inst(compiler, XORI | RD(dst_r) | RJ(dst_r) | IMM_UI12(imm));
-        }
-
-        if ((imm & 0x800) != 0)
-            imm += 0x1000;
-
-        FAIL_IF(push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)LU12I_IMM(imm >> 12)));
-
-        if ((imm & 0xfff) == 0)
-            return SLJIT_SUCCESS;
-
-        return push_inst(compiler, ADDI_D | RD(dst_r) | RJ(dst_r) | IMM_SI12(imm));
-    }
-
-    /* Trailing zeroes could be used to produce shifted immediates. */
-
-    if (imm <= 0x7ffffffffffl && imm >= -0x80000000000l) {
-        high = imm >> 12;
-
-        if (imm & 0x800)
-            high = ~high;
-
-        if (high > S32_MAX) {
-            SLJIT_ASSERT((high & 0x800) != 0);
-            FAIL_IF(push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)LU12I_IMM(0x80000000u >> 12)));
-            FAIL_IF(push_inst(compiler, XORI | RD(dst_r) | RJ(dst_r) | IMM_UI12(high)));
-        } else {
-            if ((high & 0x800) != 0)
-                high += 0x1000;
-
-            FAIL_IF(push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)LU12I_IMM(high >> 12)));
-
-            if ((high & 0xfff) != 0)
-                FAIL_IF(push_inst(compiler, ADDI_D | RD(dst_r) | RJ(dst_r) | IMM_SI12(high)));
-        }
-
-        FAIL_IF(push_inst(compiler, SLLI_D | RD(dst_r) | RJ(dst_r) | IMM_UI6(12)));
-
-        if ((imm & 0xfff) != 0)
-            return push_inst(compiler, XORI | RD(dst_r) | RJ(dst_r) | IMM_UI12(imm));
-
-        return SLJIT_SUCCESS;
-    }
-
-    high = imm >> 32;
-    imm = (sljit_s32)imm;
-
-    if ((imm & 0x80000000l) != 0)
-        high = ~high;
-
-    if (high <= 0x7ffff && high >= -0x80000) {
-        FAIL_IF(push_inst(compiler, LU12I_W | RD(tmp_r) | (sljit_ins)LU12I_IMM(high)));
-        high = 0x1000;
-    } else {
-        if ((high & 0x800) != 0)
-            high += 0x1000;
-
-        FAIL_IF(push_inst(compiler, LU12I_W | RD(tmp_r) | (sljit_ins)LU12I_IMM(high >> 12)));
-        high &= 0xfff;
-    }
-
-    if (imm <= SIMM_MAX && imm >= SIMM_MIN) {
-        FAIL_IF(push_inst(compiler, ADDI_D | RD(dst_r) | RJ(TMP_ZERO) | IMM_SI12(imm)));
-        imm = 0;
-    } else if (imm > S32_MAX) {
-        SLJIT_ASSERT((imm & 0x800) != 0);
-
-        FAIL_IF(push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)LU12I_IMM(0x80000000u >> 12)));
-        imm = 0x1000 | (imm & 0xfff);
-    } else {
-        if ((imm & 0x800) != 0)
-            imm += 0x1000;
-
-        FAIL_IF(push_inst(compiler, LU12I_W | RD(dst_r) | (sljit_ins)LU12I_IMM(imm >> 12)));
-        imm &= 0xfff;
-    }
-
-    if ((high & 0xfff) != 0)
-        FAIL_IF(push_inst(compiler, ADDI_D | RD(tmp_r) | RJ(tmp_r) | IMM_SI12(high)));
-
-    if (imm & 0x1000)
-        FAIL_IF(push_inst(compiler, XORI | RD(dst_r) | RJ(dst_r) | IMM_UI12(imm)));
-    else if (imm != 0)
-        FAIL_IF(push_inst(compiler, ADDI_D | RD(dst_r) | RJ(dst_r) | IMM_SI12(imm)));
-
-    FAIL_IF(push_inst(compiler, SLLI_D | RD(tmp_r) | RJ(tmp_r) | IMM_UI6((high & 0x1000) ? 20 : 32)));
-    return push_inst(compiler, XOR | RD(dst_r) | RJ(dst_r) | RK(tmp_r));
+	return push_inst(compiler, LU52I_D | RD(dst_r) | RJ(dst_r) | IMM_SI12(imm >> 52));
 }
 
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy(struct sljit_compiler* compiler, sljit_s32 op, sljit_s32 freg, sljit_s32 reg)

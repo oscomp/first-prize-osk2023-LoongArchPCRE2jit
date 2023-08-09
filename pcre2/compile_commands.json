@@ -1,13 +1,12 @@
 [
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-O2",
    "-MT",
    "src/pcre2grep-pcre2grep.o",
@@ -18,19 +17,18 @@
    "-c",
    "-o",
    "src/pcre2grep-pcre2grep.o",
-   "./../src/pcre2grep.c"
+   "src/pcre2grep.c"
   ],
-  "file": "./../src/pcre2grep.c"
+  "file": "src/pcre2grep.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -43,19 +41,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_auto_possess.lo",
-   "./../src/pcre2_auto_possess.c"
+   "src/pcre2_auto_possess.c"
   ],
-  "file": "./../src/pcre2_auto_possess.c"
+  "file": "src/pcre2_auto_possess.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -68,19 +65,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_chkdint.lo",
-   "./../src/pcre2_chkdint.c"
+   "src/pcre2_chkdint.c"
   ],
-  "file": "./../src/pcre2_chkdint.c"
+  "file": "src/pcre2_chkdint.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -93,19 +89,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_compile.lo",
-   "./../src/pcre2_compile.c"
+   "src/pcre2_compile.c"
   ],
-  "file": "./../src/pcre2_compile.c"
+  "file": "src/pcre2_compile.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -118,19 +113,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_config.lo",
-   "./../src/pcre2_config.c"
+   "src/pcre2_config.c"
   ],
-  "file": "./../src/pcre2_config.c"
+  "file": "src/pcre2_config.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -143,19 +137,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_context.lo",
-   "./../src/pcre2_context.c"
+   "src/pcre2_context.c"
   ],
-  "file": "./../src/pcre2_context.c"
+  "file": "src/pcre2_context.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -168,19 +161,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_convert.lo",
-   "./../src/pcre2_convert.c"
+   "src/pcre2_convert.c"
   ],
-  "file": "./../src/pcre2_convert.c"
+  "file": "src/pcre2_convert.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -193,19 +185,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_dfa_match.lo",
-   "./../src/pcre2_dfa_match.c"
+   "src/pcre2_dfa_match.c"
   ],
-  "file": "./../src/pcre2_dfa_match.c"
+  "file": "src/pcre2_dfa_match.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -218,19 +209,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_error.lo",
-   "./../src/pcre2_error.c"
+   "src/pcre2_error.c"
   ],
-  "file": "./../src/pcre2_error.c"
+  "file": "src/pcre2_error.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -243,19 +233,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_extuni.lo",
-   "./../src/pcre2_extuni.c"
+   "src/pcre2_extuni.c"
   ],
-  "file": "./../src/pcre2_extuni.c"
+  "file": "src/pcre2_extuni.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -268,19 +257,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_find_bracket.lo",
-   "./../src/pcre2_find_bracket.c"
+   "src/pcre2_find_bracket.c"
   ],
-  "file": "./../src/pcre2_find_bracket.c"
+  "file": "src/pcre2_find_bracket.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -293,19 +281,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_jit_compile.lo",
-   "./../src/pcre2_jit_compile.c"
+   "src/pcre2_jit_compile.c"
   ],
-  "file": "./../src/pcre2_jit_compile.c"
+  "file": "src/pcre2_jit_compile.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -318,19 +305,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_maketables.lo",
-   "./../src/pcre2_maketables.c"
+   "src/pcre2_maketables.c"
   ],
-  "file": "./../src/pcre2_maketables.c"
+  "file": "src/pcre2_maketables.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -343,19 +329,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_match.lo",
-   "./../src/pcre2_match.c"
+   "src/pcre2_match.c"
   ],
-  "file": "./../src/pcre2_match.c"
+  "file": "src/pcre2_match.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -368,19 +353,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_match_data.lo",
-   "./../src/pcre2_match_data.c"
+   "src/pcre2_match_data.c"
   ],
-  "file": "./../src/pcre2_match_data.c"
+  "file": "src/pcre2_match_data.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -393,19 +377,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_newline.lo",
-   "./../src/pcre2_newline.c"
+   "src/pcre2_newline.c"
   ],
-  "file": "./../src/pcre2_newline.c"
+  "file": "src/pcre2_newline.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -418,19 +401,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_ord2utf.lo",
-   "./../src/pcre2_ord2utf.c"
+   "src/pcre2_ord2utf.c"
   ],
-  "file": "./../src/pcre2_ord2utf.c"
+  "file": "src/pcre2_ord2utf.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -443,19 +425,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_pattern_info.lo",
-   "./../src/pcre2_pattern_info.c"
+   "src/pcre2_pattern_info.c"
   ],
-  "file": "./../src/pcre2_pattern_info.c"
+  "file": "src/pcre2_pattern_info.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -468,19 +449,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_script_run.lo",
-   "./../src/pcre2_script_run.c"
+   "src/pcre2_script_run.c"
   ],
-  "file": "./../src/pcre2_script_run.c"
+  "file": "src/pcre2_script_run.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -493,19 +473,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_serialize.lo",
-   "./../src/pcre2_serialize.c"
+   "src/pcre2_serialize.c"
   ],
-  "file": "./../src/pcre2_serialize.c"
+  "file": "src/pcre2_serialize.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -518,19 +497,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_string_utils.lo",
-   "./../src/pcre2_string_utils.c"
+   "src/pcre2_string_utils.c"
   ],
-  "file": "./../src/pcre2_string_utils.c"
+  "file": "src/pcre2_string_utils.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -543,19 +521,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_study.lo",
-   "./../src/pcre2_study.c"
+   "src/pcre2_study.c"
   ],
-  "file": "./../src/pcre2_study.c"
+  "file": "src/pcre2_study.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -568,19 +545,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_substitute.lo",
-   "./../src/pcre2_substitute.c"
+   "src/pcre2_substitute.c"
   ],
-  "file": "./../src/pcre2_substitute.c"
+  "file": "src/pcre2_substitute.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -593,19 +569,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_substring.lo",
-   "./../src/pcre2_substring.c"
+   "src/pcre2_substring.c"
   ],
-  "file": "./../src/pcre2_substring.c"
+  "file": "src/pcre2_substring.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -618,19 +593,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_tables.lo",
-   "./../src/pcre2_tables.c"
+   "src/pcre2_tables.c"
   ],
-  "file": "./../src/pcre2_tables.c"
+  "file": "src/pcre2_tables.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -643,19 +617,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_ucd.lo",
-   "./../src/pcre2_ucd.c"
+   "src/pcre2_ucd.c"
   ],
-  "file": "./../src/pcre2_ucd.c"
+  "file": "src/pcre2_ucd.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -668,19 +641,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_valid_utf.lo",
-   "./../src/pcre2_valid_utf.c"
+   "src/pcre2_valid_utf.c"
   ],
-  "file": "./../src/pcre2_valid_utf.c"
+  "file": "src/pcre2_valid_utf.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -693,19 +665,18 @@
    "-c",
    "-o",
    "src/libpcre2_8_la-pcre2_xclass.lo",
-   "./../src/pcre2_xclass.c"
+   "src/pcre2_xclass.c"
   ],
-  "file": "./../src/pcre2_xclass.c"
+  "file": "src/pcre2_xclass.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -723,14 +694,13 @@
   "file": "src/pcre2_chartables.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-O2",
    "-MT",
    "src/pcre2test-pcre2test.o",
@@ -741,19 +711,18 @@
    "-c",
    "-o",
    "src/pcre2test-pcre2test.o",
-   "./../src/pcre2test.c"
+   "src/pcre2test.c"
   ],
-  "file": "./../src/pcre2test.c"
+  "file": "src/pcre2test.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-DPCRE2_CODE_UNIT_WIDTH=8",
    "-fvisibility=hidden",
    "-O2",
@@ -766,19 +735,18 @@
    "-c",
    "-o",
    "src/libpcre2_posix_la-pcre2posix.lo",
-   "./../src/pcre2posix.c"
+   "src/pcre2posix.c"
   ],
-  "file": "./../src/pcre2posix.c"
+  "file": "src/pcre2posix.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-O2",
    "-MT",
    "src/pcre2posix_test-pcre2posix_test.o",
@@ -789,19 +757,18 @@
    "-c",
    "-o",
    "src/pcre2posix_test-pcre2posix_test.o",
-   "./../src/pcre2posix_test.c"
+   "src/pcre2posix_test.c"
   ],
-  "file": "./../src/pcre2posix_test.c"
+  "file": "src/pcre2posix_test.c"
  },
  {
-  "directory": "/home/zzlinus/Dev/oscomp/proj211-la-pcre2/build",
+  "directory": "/home/zzlinus/dev/oscomp/proj211-la-pcre2/pcre2",
   "arguments": [
    "loongarch64-unknown-linux-gnu-gcc",
    "-DHAVE_CONFIG_H",
    "-I.",
-   "-I./..",
    "-I./src",
-   "-I./../src",
+   "-I./src",
    "-O2",
    "-MT",
    "src/pcre2_jit_test-pcre2_jit_test.o",
@@ -812,8 +779,8 @@
    "-c",
    "-o",
    "src/pcre2_jit_test-pcre2_jit_test.o",
-   "./../src/pcre2_jit_test.c"
+   "src/pcre2_jit_test.c"
   ],
-  "file": "./../src/pcre2_jit_test.c"
+  "file": "src/pcre2_jit_test.c"
  }
 ]

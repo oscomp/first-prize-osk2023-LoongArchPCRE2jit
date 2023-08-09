@@ -158,6 +158,8 @@ static const sljit_u8 freg_map[SLJIT_NUMBER_OF_FLOAT_REGISTERS + 3] = {
 															
 // LOAD & STORE
 #define LU12I_W     0x14000000
+#define LU32I_D     0x16000000
+#define LU52I_D     0x03000000
 #define LD_D        0x28c00000
 #define LD_W        0x28800000
 #define ST_D        0x29c00000
@@ -2392,8 +2394,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall(
     CHECK_ERROR();
     CHECK(check_sljit_emit_icall(compiler, type, arg_types, src, srcw));
 
-    if (type == SLJIT_CALL && (srcw & 0x800) != 0)
-        srcw -= 0x1000;
+#ifdef PCRE2_STATIC
+		if (type == SLJIT_CALL && (srcw & 0x800) != 0)
+				srcw -= 0x1000;
+#endif
 
     if (src & SLJIT_MEM) {
         ADJUST_LOCAL_OFFSET(src, srcw);
