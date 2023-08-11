@@ -169,6 +169,8 @@ static const sljit_u8 freg_map[SLJIT_NUMBER_OF_FLOAT_REGISTERS + 3] = {
 #define SIMM_MIN	  (-0x800)
 #define BRANCH_MAX	(0x7fff)
 #define BRANCH_MIN	(-0x8000)
+#define BRANCH16_MAX (0x7fff << 2)
+#define BRANCH16_MIN (-(0x8000 << 2))
 #define JUMP_MAX	  (0x1ffffff)
 #define JUMP_MIN	  (-0x2000000)
 
@@ -191,108 +193,96 @@ static sljit_s32 push_inst(struct sljit_compiler* compiler, sljit_ins ins)
 
 static SLJIT_INLINE sljit_ins* detect_jump_type(struct sljit_jump* jump, sljit_ins* code, sljit_sw executable_offset)
 {
-    sljit_sw diff;
-    sljit_uw target_addr;
-    sljit_ins* inst;
+	sljit_sw diff;
+	sljit_uw target_addr;
+	sljit_ins *inst;
 
-    inst = (sljit_ins*)jump->addr;
+	inst = (sljit_ins *)jump->addr;
 
-    if (jump->flags & SLJIT_REWRITABLE_JUMP)
-        goto exit;
+	if (jump->flags & SLJIT_REWRITABLE_JUMP)
+		goto exit;
 
-    if (jump->flags & JUMP_ADDR)
-        target_addr = jump->u.target;
-    else {
-        SLJIT_ASSERT(jump->flags & JUMP_LABEL);
-        target_addr = (sljit_uw)(code + jump->u.label->size) + (sljit_uw)executable_offset;
-    }
+	if (jump->flags & JUMP_ADDR)
+		target_addr = jump->u.target;
+	else {
+		SLJIT_ASSERT(jump->flags & JUMP_LABEL);
+		target_addr = (sljit_uw)(code + jump->u.label->size) + (sljit_uw)executable_offset;
+	}
 
-    diff = (sljit_sw)target_addr - (sljit_sw)inst - executable_offset;
+	diff = (sljit_sw)target_addr - (sljit_sw)inst - executable_offset;
 
-    if (jump->flags & IS_COND) {
-        inst--;
-        diff += SSIZE_OF(ins);
+	if (jump->flags & IS_COND) {
+		inst--;
+		diff += SSIZE_OF(ins);
 
-        if (diff >= BRANCH_MIN && diff <= BRANCH_MAX) {
-            jump->flags |= PATCH_B;
-            inst[0] = (inst[0] & ~OFFS16_IMM_MASK) ^ (1 << 26);
-            jump->addr = (sljit_uw)inst;
-            return inst;
-        }
+		if (diff >= BRANCH16_MIN && diff <= BRANCH16_MAX) {
+			jump->flags |= PATCH_B;
+			inst[0] = (inst[0] & 0xfc0003ff) ^ 0x4000000;
+			jump->addr = (sljit_uw)inst;
+			return inst;
+		}
 
-        inst++;
-        diff -= SSIZE_OF(ins);
-    }
+		inst++;
+		diff -= SSIZE_OF(ins);
+	}
 
-    if (diff >= JUMP_MIN && diff <= JUMP_MAX) {
-        if (jump->flags & IS_COND) {
-            inst[-1] -= (sljit_ins)(5 << 10);
-        }
+	if (diff >= JUMP_MIN && diff <= JUMP_MAX) {
+		if (jump->flags & IS_COND) {
+			inst[-1] |= (sljit_ins)IMM_OFFS16(2);
+		}
 
-        jump->flags |= PATCH_J;
-        return inst;
-    }
+		jump->flags |= PATCH_J;
+		return inst;
+	}
 
-    if (diff >= S32_MIN && diff <= S32_MAX) {
-        if (jump->flags & IS_COND)
-            inst[-1] -= (sljit_ins)(4 << 10);
+	if (diff >= S32_MIN && diff <= S32_MAX) {
+		if (jump->flags & IS_COND)
+			inst[-1] |= (sljit_ins)IMM_OFFS16(3);
 
-        jump->flags |= PATCH_REL32;
-        inst[1] = inst[0];
-        return inst + 1;
-    }
+		jump->flags |= PATCH_REL32;
+		inst[1] = inst[0];
+		return inst + 1;
+	}
 
-    if (target_addr <= (sljit_uw)S32_MAX) {
-        if (jump->flags & IS_COND)
-            inst[-1] -= (sljit_ins)(4 << 10);
+	if (target_addr <= (sljit_uw)S32_MAX) {
+		if (jump->flags & IS_COND)
+			inst[-1] |= (sljit_ins)IMM_OFFS16(3);
 
-        jump->flags |= PATCH_ABS32;
-        inst[1] = inst[0];
-        return inst + 1;
-    }
+		jump->flags |= PATCH_ABS32;
+		inst[1] = inst[0];
+		return inst + 1;
+	}
 
-    if (target_addr <= S44_MAX) {
-        if (jump->flags & IS_COND)
-            inst[-1] -= (sljit_ins)(2 << 10);
+	if (target_addr <= S52_MAX) {
+		if (jump->flags & IS_COND)
+			inst[-1] |= (sljit_ins)IMM_OFFS16(4);
 
-        jump->flags |= PATCH_ABS44;
-        inst[3] = inst[0];
-        return inst + 3;
-    }
-
-    if (target_addr <= S52_MAX) {
-        if (jump->flags & IS_COND)
-            inst[-1] -= (sljit_ins)(1 << 10);
-
-        jump->flags |= PATCH_ABS52;
-        inst[4] = inst[0];
-        return inst + 4;
-    }
+		jump->flags |= PATCH_ABS52;
+		inst[2] = inst[0];
+		return inst + 2;
+	}
 
 exit:
-    inst[5] = inst[0];
-    return inst + 5;
+	if (jump->flags & IS_COND)
+		inst[-1] |= (sljit_ins)IMM_OFFS16(5);
+	inst[3] = inst[0];
+	return inst + 3;
 }
 
 static SLJIT_INLINE sljit_sw put_label_get_length(struct sljit_put_label* put_label, sljit_uw max_label)
 {
-    if (max_label <= (sljit_uw)S32_MAX) {
-        put_label->flags = PATCH_ABS32;
-        return 1;
-    }
+	if (max_label <= (sljit_uw)S32_MAX) {
+		put_label->flags = PATCH_ABS32;
+		return 1;
+	}
 
-    if (max_label <= S44_MAX) {
-        put_label->flags = PATCH_ABS44;
-        return 3;
-    }
+	if (max_label <= S52_MAX) {
+		put_label->flags = PATCH_ABS52;
+		return 2;
+	}
 
-    if (max_label <= S52_MAX) {
-        put_label->flags = PATCH_ABS52;
-        return 4;
-    }
-
-    put_label->flags = 0;
-    return 5;
+	put_label->flags = 0;
+	return 3;
 }
 
 static SLJIT_INLINE void load_addr_to_reg(void* dst, sljit_u32 reg)
@@ -320,47 +310,19 @@ static SLJIT_INLINE void load_addr_to_reg(void* dst, sljit_u32 reg)
     if ((addr & 0x800) != 0)
         addr += 0x1000;
 
-    if (flags & PATCH_ABS32) {
-        SLJIT_ASSERT(addr <= S32_MAX);
-        inst[0] = LU12I_W | RD(reg) | LU12I_IMM((sljit_sw)addr >> 12);
-    } else if (flags & PATCH_ABS44) {
-        high = (sljit_sw)addr >> 12;
-        SLJIT_ASSERT((sljit_uw)high <= 0x7fffffff);
-
-        if (high > S32_MAX) {
-            SLJIT_ASSERT((high & 0x800) != 0);
-            inst[0] = LU12I_W | RD(reg) | LU12I_IMM(0x80000000u >> 12);
-            inst[1] = XORI | RD(reg) | RJ(reg) | IMM_UI12(high);
-        } else {
-            if ((high & 0x800) != 0)
-                high += 0x1000;
-
-            inst[0] = LU12I_W | RD(reg) | LU12I_IMM((sljit_sw)high >> 12);
-            inst[1] = ADDI_D | RD(reg) | RJ(reg) | IMM_SI12(high);
-        }
-
-        inst[2] = SLLI_D | RD(reg) | RJ(reg) | IMM_UI6(12);
-        inst += 2;
-    } else {
-        high = (sljit_sw)addr >> 32;
-        if ((addr & 0x80000000l) != 0)
-            high = ~high;
-        if ((high & 0x800) != 0)
-            high += 0x1000;
-
-        if (flags & PATCH_ABS52) {
-            SLJIT_ASSERT(addr <= S52_MAX);
-            inst[0] = LU12I_W | RD(TMP_REG3) | LU12I_IMM(high);
-        } else {
-            inst[0] = LU12I_W | RD(TMP_REG3) | LU12I_IMM(high >> 12);
-            inst[1] = ADDI_D | RD(TMP_REG3) | RJ(TMP_REG3) | IMM_SI12((sljit_ins)high);
-            inst++;
-        }
-        inst[1] = LU12I_W | RD(reg) | LU12I_IMM((sljit_sw)addr >> 12);
-        inst[2] = SLLI_D | RD(TMP_REG3) | RJ(TMP_REG3) | IMM_UI6((flags & PATCH_ABS52) ? 20 : 32);
-        inst[3] = XOR | RD(reg) | RJ(reg) | RK(TMP_REG3);
-        inst += 3;
-    }
+	if (flags & PATCH_ABS32) {
+		SLJIT_ASSERT(addr <= S32_MAX);
+		inst[0] = LU12I_W | RD(reg) | (sljit_ins)(((addr & 0xffffffff) >> 12) << 5);
+	} else if (flags & PATCH_ABS52) {
+		inst[0] = LU12I_W | RD(reg) | (sljit_ins)(((addr & 0xffffffff) >> 12) << 5);
+		inst[1] = LU32I_D | RD(reg) | (sljit_ins)(((addr >> 32) & 0xfffff) << 5);
+		inst += 1;
+	} else {
+		inst[0] = LU12I_W | RD(reg) | (sljit_ins)(((addr & 0xffffffff) >> 12) << 5);
+		inst[1] = LU32I_D | RD(reg) | (sljit_ins)(((addr >> 32) & 0xfffff) << 5);
+		inst[2] = LU52I_D | RD(reg) | RJ(reg) | IMM_SI12(addr >> 52);
+		inst += 2;
+	}
 
     if (jump != NULL) {
         SLJIT_ASSERT((inst[1] & OPC6_MASK) == JIRL);
@@ -423,7 +385,7 @@ SLJIT_API_FUNC_ATTRIBUTE void* sljit_generate_code(struct sljit_compiler* compil
                     label = label->next;
                 }
                 if (jump && jump->addr == word_count) {
-                    word_count += 5;
+                    word_count += 3;
                     jump->addr = (sljit_uw)code_ptr;
                     code_ptr = detect_jump_type(jump, code, executable_offset);
                     jump = jump->next;
@@ -437,7 +399,7 @@ SLJIT_API_FUNC_ATTRIBUTE void* sljit_generate_code(struct sljit_compiler* compil
                     put_label->addr = (sljit_uw)code_ptr;
                     code_ptr += put_label_get_length(
                         put_label, (sljit_uw)(SLJIT_ADD_EXEC_OFFSET(code, executable_offset) + put_label->label->size));
-                    word_count += 5;
+                    word_count += 3;
                     put_label = put_label->next;
                 }
                 next_addr = compute_next_addr(label, jump, const_, put_label);
@@ -481,9 +443,6 @@ SLJIT_API_FUNC_ATTRIBUTE void* sljit_generate_code(struct sljit_compiler* compil
 
             if (jump->flags & PATCH_REL32) {
                 SLJIT_ASSERT((sljit_sw)addr >= S32_MIN && (sljit_sw)addr <= S32_MAX);
-
-                if ((addr & 0x800) != 0)
-                    addr += 0x1000;
 
                 buf_ptr[0] = PCADDI | RD(TMP_REG1) | (sljit_ins)IMM_SI20((sljit_sw)addr);
                 SLJIT_ASSERT((buf_ptr[1] & OPC6_MASK) == JIRL);
@@ -2245,7 +2204,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump* sljit_emit_jump(struct sljit_compile
     PTR_FAIL_IF(push_inst(compiler, inst));
 
     /* Maximum number of instructions required for generating a constant. */
-    compiler->size += 5;
+    compiler->size += 3;
     return jump;
 }
 
@@ -2350,7 +2309,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump* sljit_emit_cmp(
     PTR_FAIL_IF(push_inst(compiler, JIRL | RD(TMP_ZERO) | RJ(TMP_REG1) | IMM_OFFS16(0)));
 
     /* Maximum number of instructions required for generating a constant. */
-    compiler->size += 5;
+    compiler->size += 3;
     return jump;
 }
 
@@ -2383,7 +2342,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump(struct sljit_compiler* compi
         push_inst(compiler, JIRL | RD((type >= SLJIT_FAST_CALL) ? RETURN_ADDR_REG : TMP_ZERO) | RJ(TMP_REG1) | IMM_OFFS16(0)));
 
     /* Maximum number of instructions required for generating a constant. */
-    compiler->size += 5;
+    compiler->size += 3;
     return SLJIT_SUCCESS;
 }
 
@@ -2605,7 +2564,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_put_label* sljit_emit_put_label(
 
     dst_r = FAST_IS_REG(dst) ? dst : TMP_REG2;
     PTR_FAIL_IF(push_inst(compiler, (sljit_ins)dst_r));
-    compiler->size += 5;
+    compiler->size += 3;
 
     if (dst & SLJIT_MEM)
         PTR_FAIL_IF(emit_op_mem(compiler, WORD_DATA, TMP_REG2, dst, dstw));
